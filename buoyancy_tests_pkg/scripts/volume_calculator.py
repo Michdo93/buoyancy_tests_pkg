@@ -1,0 +1,63 @@
+#!/usr/bin/env python
+import math
+
+
+class BuoyancyCalculator(object):
+
+    def __init__(self):
+        print "Buoyancy Force Calculator Initialised..."
+
+    def start_ask_loop(self):
+
+        selection = "START"
+
+        while selection != "Q":
+            print "#############################"
+            print "Select Geometry to Calculate Buoyancy Force:"
+            print "[1]Sphere radius(r)"
+            print "[Q]END program"
+            selection = raw_input(">>")
+            self.select_action(selection)
+
+        print "InertialCaluclator Quit...Thank you"
+
+    def select_action(self, selection):
+        if selection == "1":
+            mass = float(raw_input("mass>>"))
+            radius = float(raw_input("radius>>"))
+            fluid_density = float(raw_input("fluid_density [kg/m^3]>>"))
+            self.calculate_sphere_buoyancy_force(mass, radius, fluid_density)
+        elif selection == "Q":
+            print "Selected Quit"
+        else:
+            print "Usage: Select one of the give options"
+
+    def calculate_sphere_volume(self, m, r):
+        volume = (4.0/3.0)*math.pi*math.pow(r,3)
+        return volume
+    
+    def calculate_sphere_buoyancy_force(self, mass, radius, fluid_density, gravity=9.81):
+        volume = self.calculate_sphere_volume(m=mass, r=radius)
+        fluid_eq_mass = fluid_density * volume
+        buoyancy_force = fluid_eq_mass * gravity
+        sphere_weight = mass * gravity
+        print "Volume Sphere ="+str(volume)
+        print "Mass of Fluid for Sphere Volume Sphere, This should be the mass of sphere for neutral buoyancy ="+str(fluid_eq_mass)
+        print "Buoyancy Force ="+str(buoyancy_force)
+        print "Weight Force of Sphere ="+str(sphere_weight)
+        
+        final_weight_force = buoyancy_force - sphere_weight
+        
+        print "RESULT OF WEIGHT AND BUOYANCY FORCE =="+str(final_weight_force)
+        if final_weight_force < 0:
+            print "The Sphere is going to SINK"
+        elif final_weight_force == 0:
+            print "The Sphere is going to have NEUTRAL Buoyancy"
+        else:
+            print "The Sphere is going to FLOAT"
+        
+
+
+if __name__ == "__main__":
+    inertial_object = BuoyancyCalculator()
+    inertial_object.start_ask_loop()
