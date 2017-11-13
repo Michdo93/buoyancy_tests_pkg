@@ -49,6 +49,11 @@ class BuoyancyCalculator(object):
         # volume = pi*r^2*h
         volume = math.pi*math.pow(r,2)*h
         return volume
+        
+    def calculate_cylinder_area(self, r, h):
+        # area = 2*pi*r^2 + 2*pi*r*h
+        area = 2*math.pi*math.pow(r,2) + 2*math.pi*r*h
+        return area
     
     def calculate_sphere_buoyancy_force(self, mass, radius, fluid_density, gravity=9.81):
         volume = self.calculate_sphere_volume(m=mass, r=radius)
@@ -74,12 +79,13 @@ class BuoyancyCalculator(object):
     def calculate_cylinder_buoyancy_force(self, mass, radius, height, fluid_density, gravity=9.81):
         
         volume = self.calculate_cylinder_volume(m=mass, r=radius, h=height)
-        
+        area = self.calculate_cylinder_area(r=radius, h=height)
         
         fluid_eq_mass = fluid_density * volume
         buoyancy_force = fluid_eq_mass * gravity
         cylinder_weight = mass * gravity
         print "Volume Cylinder ="+str(volume)
+        print "Area Cylinder ="+str(area)
         print "Mass of Fluid for Cylinder Volume Cylinder, This should be the mass of sphere for neutral buoyancy ="+str(fluid_eq_mass)
         print "Buoyancy Force ="+str(buoyancy_force)
         print "Weight Force of Cylinder ="+str(cylinder_weight)
