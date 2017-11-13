@@ -1,0 +1,106 @@
+<robot name="floating_sphere_with_fin">
+
+    <!-- Colours for RVIZ for geometric elements -->
+    <material name="red">
+        <color rgba="0.8 0 0 1"/>
+    </material>
+    <material name="green">
+        <color rgba="0 0.8 0.8 1"/>
+    </material>
+
+
+    <gazebo>
+        <plugin name="gazebo_ros_control" filename="libgazebo_ros_control.so">
+        </plugin>
+    </gazebo>
+
+	<!-- * * * Link Definitions * * * -->
+
+    <link name="simple_sphere_base_link">
+ 	    <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <mass value="7.23822947387" />
+            <inertia ixx="0.00576" ixy="0.0" ixz="0.0" iyy="0.00576" iyz="0.0" izz="0.00576"/>
+        </inertial>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <sphere radius="0.12"/>
+            </geometry>
+        </collision>
+        <visual>
+            <origin rpy="0.0 0 0" xyz="0 0 0"/>
+            <geometry>
+                <sphere radius="0.12"/>
+            </geometry>
+            <material name="red"/>
+        </visual>
+    </link>
+    
+    <gazebo reference="simple_sphere_base_link">
+        <kp>100000.0</kp>
+        <kd>100000.0</kd>
+        <mu1>10.0</mu1>
+        <mu2>10.0</mu2>
+        <material>Gazebo/Red</material>
+    </gazebo>
+    
+    
+    
+    <link name="sphere_caudal_fin_link">
+ 	    <inertial>
+            <origin xyz="0 0.19 0" rpy="0 0 0"/>
+            <mass value="0.0923628240155" />
+            <inertia ixx="0.000220439071667" ixy="0.0" ixz="0.0" iyy="0.000220439071667" iyz="0.0" izz="0.00026615281"/>
+        </inertial>
+        <collision>
+            <origin xyz="0 0.19 0" rpy="0 0 0"/>
+            <geometry>
+                <cylinder radius="0.07" length="0.006"/>
+            </geometry>
+        </collision>
+        <visual>
+            <origin xyz="0 0.19 0" rpy="0 0 0"/>
+            <geometry>
+                <cylinder radius="0.07" length="0.006"/>
+            </geometry>
+            <material name="purple"/>
+        </visual>
+	</link>
+
+    <gazebo reference="sphere_caudal_fin_link">
+        <kp>1000000.0</kp>
+        <kd>1000000.0</kd>
+        <mu1>10.0</mu1>
+        <mu2>10.0</mu2>
+        <material>Gazebo/Green</material>
+    </gazebo>
+
+    <joint name="sphere_caudal_fin_joint" type="revolute">
+    	<parent link="simple_sphere_base_link"/>
+    	<child link="sphere_caudal_fin_link"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <limit lower="-0.9" upper="0.9" effort="5.0" velocity="1.0"/>
+        <axis xyz="1 0 0"/>
+	</joint>
+	
+    <transmission name="tran1">
+        <type>transmission_interface/SimpleTransmission</type>
+        <joint name="sphere_caudal_fin_joint">
+            <hardwareInterface>EffortJointInterface</hardwareInterface>
+        </joint>
+        <actuator name="motor1">
+            <hardwareInterface>EffortJointInterface</hardwareInterface>
+            <mechanicalReduction>1</mechanicalReduction>
+        </actuator>
+    </transmission>
+    
+    
+    
+    <gazebo>
+        <plugin name="buoyancy_sphere" filename="libBuoyancyPlugin.so">
+          <fluid_density>1000</fluid_density>
+        </plugin>
+    </gazebo>
+
+</robot>

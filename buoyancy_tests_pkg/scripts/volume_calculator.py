@@ -15,6 +15,7 @@ class BuoyancyCalculator(object):
             print "#############################"
             print "Select Geometry to Calculate Buoyancy Force:"
             print "[1]Sphere radius(r)"
+            print "[2]Cylinder radius(r)"
             print "[Q]END program"
             selection = raw_input(">>")
             self.select_action(selection)
@@ -27,6 +28,14 @@ class BuoyancyCalculator(object):
             radius = float(raw_input("radius>>"))
             fluid_density = float(raw_input("fluid_density [kg/m^3]>>"))
             self.calculate_sphere_buoyancy_force(mass, radius, fluid_density)
+            
+        elif selection == "2":
+            mass = float(raw_input("mass>>"))
+            radius = float(raw_input("radius>>"))
+            height = float(raw_input("height>>"))
+            fluid_density = float(raw_input("fluid_density [kg/m^3]>>"))
+            self.calculate_cylinder_buoyancy_force(mass, radius, height, fluid_density)
+            
         elif selection == "Q":
             print "Selected Quit"
         else:
@@ -34,6 +43,11 @@ class BuoyancyCalculator(object):
 
     def calculate_sphere_volume(self, m, r):
         volume = (4.0/3.0)*math.pi*math.pow(r,3)
+        return volume
+        
+    def calculate_cylinder_volume(self, m, r, h):
+        # volume = pi*r^2*h
+        volume = math.pi*math.pow(r,2)*h
         return volume
     
     def calculate_sphere_buoyancy_force(self, mass, radius, fluid_density, gravity=9.81):
@@ -55,6 +69,30 @@ class BuoyancyCalculator(object):
             print "The Sphere is going to have NEUTRAL Buoyancy"
         else:
             print "The Sphere is going to FLOAT"
+            
+            
+    def calculate_cylinder_buoyancy_force(self, mass, radius, height, fluid_density, gravity=9.81):
+        
+        volume = self.calculate_cylinder_volume(m=mass, r=radius, h=height)
+        
+        
+        fluid_eq_mass = fluid_density * volume
+        buoyancy_force = fluid_eq_mass * gravity
+        cylinder_weight = mass * gravity
+        print "Volume Cylinder ="+str(volume)
+        print "Mass of Fluid for Cylinder Volume Cylinder, This should be the mass of sphere for neutral buoyancy ="+str(fluid_eq_mass)
+        print "Buoyancy Force ="+str(buoyancy_force)
+        print "Weight Force of Cylinder ="+str(cylinder_weight)
+        
+        final_weight_force = buoyancy_force - cylinder_weight
+        
+        print "RESULT OF WEIGHT AND BUOYANCY FORCE =="+str(final_weight_force)
+        if final_weight_force < 0:
+            print "The Cylinder is going to SINK"
+        elif final_weight_force == 0:
+            print "The Cylinder is going to have NEUTRAL Buoyancy"
+        else:
+            print "The Cylinder is going to FLOAT"
         
 
 

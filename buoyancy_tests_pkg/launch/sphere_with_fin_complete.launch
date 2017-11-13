@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<launch>
+    <arg name="urdf_robot_file" default="$(find buoyancy_tests_pkg)/urdf/floating_sphere_with_fin.urdf" />
+    <param name="robot_description" command="cat $(arg urdf_robot_file)" />
+
+    <group ns="floating_sphere_with_fin">
+        <!-- Spawn Part -->
+        <arg name="x" default="0.0" />
+        <arg name="y" default="0.0" />
+        <arg name="z" default="1.0" />
+        <arg name="roll" default="0.0" />
+        <arg name="pitch" default="0.0" />
+        <arg name="yaw" default="0.0" />
+        
+        
+        <arg name="robot_name" default="floating_sphere_with_fin" />
+        
+        
+        <rosparam file="$(find buoyancy_tests_pkg)/config/floating_sphere_with_fin_control.yaml" command="load" ns="/floating_sphere_with_fin"/>
+        
+        <param name="/floating_sphere_with_fin/robot_description" command="cat $(arg urdf_robot_file)" />
+        
+        
+        <node name="urdf_spawner_floating_sphere_with_fin" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+        args="-urdf -x $(arg x) -y $(arg y) -z $(arg z) -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -model $(arg robot_name) -param /floating_sphere_with_fin/robot_description"/>
+        
+        <node name="robot_state_publisher_floating_sphere_with_fin" pkg="robot_state_publisher" type="robot_state_publisher"
+        respawn="false" output="screen">
+            <param name="publish_frequency" type="double" value="5.0" />
+        </node>
+        
+        <node name="floating_sphere_with_fin_controller_spawner" pkg="controller_manager" type="spawner" respawn="false"
+        output="screen" args="--namespace=/floating_sphere_with_fin 
+                              /floating_sphere_with_fin/joint_state_controller 
+                              /floating_sphere_with_fin/sphere_caudal_fin_joint_position_controller
+                              --shutdown-timeout 3">
+        </node>
+        
+        
+        
+    </group>
+
+</launch>
