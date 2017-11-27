@@ -64,7 +64,7 @@
             <geometry>
                 <cylinder radius="0.07" length="0.006"/>
             </geometry>
-            <material name="purple"/>
+            <material name="green"/>
         </visual>
 	</link>
 
