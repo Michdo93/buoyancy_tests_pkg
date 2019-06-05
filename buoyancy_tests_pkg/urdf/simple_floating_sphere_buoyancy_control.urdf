@@ -44,4 +44,9 @@
         </plugin>
     </gazebo>
 
+    <gazebo>
+        <plugin name="model_mass_controler_plugin" filename="libmodel_mass_controler_plugin.so"/>
+    </gazebo>
+
+
 </robot>
