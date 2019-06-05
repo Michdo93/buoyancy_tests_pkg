@@ -45,7 +45,9 @@
     </gazebo>
 
     <gazebo>
-        <plugin name="model_mass_controler_plugin" filename="libmodel_mass_controler_plugin.so"/>
+        <plugin name="model_mass_controler_plugin" filename="libmodel_mass_controler_plugin.so">
+            <name_link_to_change_mass>simple_sphere_base_link</name_link_to_change_mass>
+        </plugin>
     </gazebo>
 
 

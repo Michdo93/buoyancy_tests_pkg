@@ -14,10 +14,22 @@
 namespace gazebo {
 class ModelMassControl : public ModelPlugin {
 public:
-  void Load(physics::ModelPtr _parent, sdf::ElementPtr /*_sdf*/) {
+  void Load(physics::ModelPtr _parent, sdf::ElementPtr _sdf) {
+
+
+    if (_sdf->HasElement("name_link_to_change_mass"))
+    {
+      this->name_link_to_change_mass = _sdf->Get<std::string>("name_link_to_change_mass");
+    }else
+    {
+      ROS_WARN("No link name given, setting default name %s",
+             this->name_link_to_change_mass.c_str());
+    }
+
+
     // Store the pointer to the model
     this->model = _parent;
-    this->link_to_change_mass = this->model->GetLink("simple_sphere_base_link");
+    this->link_to_change_mass = this->model->GetLink(this->name_link_to_change_mass);
 
 
     // Listen to the update event. This event is broadcast every
@@ -115,6 +127,9 @@ private:
   /// \brief A ROS subscriber
 private:
   physics::LinkPtr link_to_change_mass;
+
+private:
+    std::string name_link_to_change_mass = "base_link";
 };
 
 // Register this plugin with the simulator
