@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<launch>
+
+    <include file="$(find buoyancy_tests_pkg)/launch/main.launch"/>
+    <include file="$(find buoyancy_tests_pkg)/launch/spawn_simple_sphere_buoyancy_control.launch"/>
+
+</launch>

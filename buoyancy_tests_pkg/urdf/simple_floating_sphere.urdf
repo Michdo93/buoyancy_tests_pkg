@@ -1,3 +1,4 @@
+<?xml version="1.0" ?>
 <robot name="simple_floating_sphere">
 
     <!-- Colours for RVIZ for geometric elements -->
@@ -28,7 +29,7 @@
             <material name="green"/>
         </visual>
     </link>
-    
+
     <gazebo reference="simple_sphere_base_link">
         <kp>100000.0</kp>
         <kd>100000.0</kd>
@@ -36,7 +37,7 @@
         <mu2>10.0</mu2>
         <material>Gazebo/Green</material>
     </gazebo>
-    
+
     <gazebo>
         <plugin name="buoyancy_sphere" filename="libBuoyancyPlugin.so">
           <fluid_density>1000</fluid_density>
