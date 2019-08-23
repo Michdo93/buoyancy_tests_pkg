@@ -24,11 +24,28 @@
         <visual>
             <origin rpy="0.0 0 0" xyz="0 0 0"/>
             <geometry>
-                <sphere radius="0.12"/>
+                <!--<sphere radius="0.12"/>-->
+                <box size="0.24 0.24 0.24"/>
             </geometry>
             <material name="green"/>
         </visual>
     </link>
+
+    <link name="nose">
+        <visual>
+            <origin rpy="0.0 0 0" xyz="0 0 0"/>
+            <geometry>
+                <box size="0.12 0.05 0.05"/>
+            </geometry>
+            <material name="red"/>
+        </visual>
+    </link>
+
+    <joint name="nose_joint" type="fixed">
+        <parent link="simple_sphere_base_link"/>
+        <child link="nose"/>
+        <origin xyz="0.12 0 0" rpy="0 0 0"/>
+    </joint>
 
     <gazebo reference="simple_sphere_base_link">
         <kp>100000.0</kp>
@@ -36,6 +53,10 @@
         <mu1>10.0</mu1>
         <mu2>10.0</mu2>
         <material>Gazebo/Green</material>
+    </gazebo>
+
+    <gazebo reference="nose">
+        <material>Gazebo/Red</material>
     </gazebo>
 
     <gazebo>
@@ -56,7 +77,7 @@
         <plugin name="fluid_resitance_plugin" filename="libfluid_resitance_plugin.so">
             <fluid_resitanceTopicName>/fluid_resitance</fluid_resitanceTopicName>
             <NameLinkToApplyResitance>simple_sphere_base_link</NameLinkToApplyResitance>
-            <rate>10.0</rate>
+            <rate>2.0</rate>
         </plugin>
     </gazebo>
 
@@ -66,7 +87,7 @@
         <plugin name="propulsion_plugin" filename="libpropulsion_plugin.so">
             <propulsionTopicName>/propulsion</propulsionTopicName>
             <NameLinkToApplyPropulsion>simple_sphere_base_link</NameLinkToApplyPropulsion>
-            <rate>10.0</rate>
+            <rate>2.0</rate>
         </plugin>
     </gazebo>
 

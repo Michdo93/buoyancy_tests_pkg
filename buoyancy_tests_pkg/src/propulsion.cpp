@@ -100,31 +100,29 @@ public:
     float period = 1.0 / this->rate;
     if (dt <= period)
       return;
+
     ROS_WARN("Update Tick...");
   }
 
 public:
   void OnRosMsg(const geometry_msgs::TwistConstPtr &_msg) {
-#if (GAZEBO_MAJOR_VERSION >= 8)
-    ignition::math::Vector3d force, torque;
-#else
-    math::Vector3 force, torque;
-#endif
+
     // TODO: Add multivector force apply
-    force.x = _msg->linear.x;
-    force.y = _msg->linear.y;
-    force.z = _msg->linear.z;
+    this->force.x = _msg->linear.x;
+    this->force.y = _msg->linear.y;
+    this->force.z = _msg->linear.z;
 
-    torque.x = _msg->angular.x;
-    torque.y = _msg->angular.y;
-    torque.z = _msg->angular.z;
+    this->torque.x = _msg->angular.x;
+    this->torque.y = _msg->angular.y;
+    this->torque.z = _msg->angular.z;
 
-    this->link_to_apply_resitance->AddRelativeForce(force);
+    this->link_to_apply_resitance->AddRelativeForce(this->force);
 #if (GAZEBO_MAJOR_VERSION >= 8)
-    this->link_to_apply_resitance->AddRelativeTorque(torque);
+    this->link_to_apply_resitance->AddRelativeTorque(this->torque);
 #else
-    this->link_to_apply_resitance->AddRelativeTorque(torque);
+    this->link_to_apply_resitance->AddRelativeTorque(this->torque);
 #endif
+    ROS_WARN("Force = [%f,%f,%f] ",this->force.x, this->force.y, this->force.z);
   }
 
   /// \brief ROS helper function that processes messages
@@ -177,6 +175,14 @@ private:
 private:
   /// \brief The parent World
   physics::WorldPtr world;
+
+private:
+#if (GAZEBO_MAJOR_VERSION >= 8)
+    ignition::math::Vector3d force, torque;
+#else
+    math::Vector3 force, torque;
+#endif
+
 };
 
 // Register this plugin with the simulator

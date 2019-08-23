@@ -93,6 +93,8 @@ public:
   // Called by the world update start event
 public:
   void OnUpdate() {
+    float period = 1.0 / this->rate;
+
     // Get simulator time
 #if (GAZEBO_MAJOR_VERSION >= 8)
     float current_time = this->world->SimTime().Float();
@@ -100,13 +102,16 @@ public:
     float current_time = this->world->GetSimTime().Float();
 #endif
     float dt = current_time - this->last_time;
-    this->last_time = current_time;
-    float period = 1.0 / this->rate;
-    if (dt <= period)
-      return;
-    ROS_WARN("Update Tick...");
 
-    this->ApplyResitance();
+    if (dt <= period){
+        ROS_DEBUG(">>>>>>>>>>TimePassed = %f, TimePeriod =%f ",dt, period);
+        return;
+    }else{
+        this->last_time = current_time;
+        this->ApplyResitance();
+    }
+
+
   }
 
 public:
@@ -118,9 +123,9 @@ public:
 
   void UpdateLinearVel() {
 #if (GAZEBO_MAJOR_VERSION >= 8)
-    ignition::math::Vector3d now_lin_vel = this->model->RelativeLinearVel();
+    this->now_lin_vel = this->model->RelativeLinearVel();
 #else
-    math::Vector3 now_lin_vel = this->model->GetRelativeLinearVel();
+    this->now_lin_vel = this->model->GetRelativeLinearVel();
 #endif
   }
 
@@ -133,7 +138,9 @@ public:
 #else
     math::Vector3 force, torque;
 #endif
-    // TODO: Add multivector force apply
+
+    ROS_WARN("LinearSpeed = [%f,%f,%f] ",this->now_lin_vel.x, this->now_lin_vel.y, this->now_lin_vel.z);
+
     force.x = -1.0 * this->fluid_resitance_index * this->now_lin_vel.x;
     force.y = -1.0 * this->fluid_resitance_index * this->now_lin_vel.y;
     force.z = -1.0 * this->fluid_resitance_index * this->now_lin_vel.z;
@@ -149,6 +156,8 @@ public:
         torque -
         this->link_to_apply_resitance->GetInertial()->GetCoG().Cross(force));
 #endif
+
+    ROS_WARN("FluidResitanceApplying = [%f,%f,%f] ",force.x, force.y, force.z);
   }
 
 public:
