@@ -51,4 +51,14 @@
     </gazebo>
 
 
+    <!-- Add plugin Air Resitance -->
+    <gazebo>
+        <plugin name="fluid_resitance_plugin" filename="libfluid_resitance_plugin.so">
+            <fluid_resitanceTopicName>/fluid_resitance</fluid_resitanceTopicName>
+            <NameLinkToApplyResitance>simple_sphere_base_link</NameLinkToApplyResitance>
+            <rate>10.0</rate>
+        </plugin>
+    </gazebo>
+
+
 </robot>

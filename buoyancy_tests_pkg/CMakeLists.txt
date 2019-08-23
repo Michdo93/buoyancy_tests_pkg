@@ -22,6 +22,15 @@ include_directories(${Boost_INCLUDE_DIR} ${catkin_INCLUDE_DIRS} ${GAZEBO_INCLUDE
 add_library(model_mass_controler_plugin src/model_mass_controler.cpp)
 target_link_libraries(model_mass_controler_plugin ${catkin_LIBRARIES} ${GAZEBO_LIBRARIES})
 
+# fluid resitance plugin
+add_library(fluid_resitance_plugin src/fluid_resitance.cpp)
+target_link_libraries(fluid_resitance_plugin ${catkin_LIBRARIES} ${GAZEBO_LIBRARIES})
+
+# Propulsion plugin
+add_library(propulsion_plugin src/propulsion.cpp)
+target_link_libraries(propulsion_plugin ${catkin_LIBRARIES} ${GAZEBO_LIBRARIES})
+
+
 catkin_package(
   DEPENDS
     roscpp
