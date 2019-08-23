@@ -61,4 +61,14 @@
     </gazebo>
 
 
+    <!-- Add plugin Propulsion -->
+    <gazebo>
+        <plugin name="propulsion_plugin" filename="libpropulsion_plugin.so">
+            <propulsionTopicName>/propulsion</propulsionTopicName>
+            <NameLinkToApplyPropulsion>simple_sphere_base_link</NameLinkToApplyPropulsion>
+            <rate>10.0</rate>
+        </plugin>
+    </gazebo>
+
+
 </robot>

@@ -52,9 +52,6 @@ public:
     this->updateConnection = event::Events::ConnectWorldUpdateBegin(
         std::bind(&Propulsion::OnUpdate, this));
 
-    // Create a topic name
-    // std::string fluid_resitance_index_topicName = "/fluid_resitance_index";
-
     // Initialize ros, if it has not already bee initialized.
     if (!ros::isInitialized()) {
       int argc = 0;
@@ -85,10 +82,8 @@ public:
     this->rosQueueThread =
         std::thread(std::bind(&Propulsion::QueueThread, this));
 
-    ROS_WARN("Loaded Propulsion Plugin with parent...%s, With Fluid "
-             "Resitance = %f "
-             "Started ",
-             this->model->GetName().c_str(), this->fluid_resitance_index);
+    ROS_WARN("Loaded Propulsion Plugin with parent...%s, Started ",
+             this->model->GetName().c_str());
   }
 
   // Called by the world update start event
@@ -149,9 +144,6 @@ private:
 private:
   event::ConnectionPtr updateConnection;
 
-  // Mas of model
-  double fluid_resitance_index = 1.0;
-
   /// \brief A node use for ROS transport
 private:
   std::unique_ptr<ros::NodeHandle> rosNode;
@@ -175,13 +167,6 @@ private:
 
 private:
   std::string NameLinkToApplyPropulsion = "base_link";
-
-private:
-#if (GAZEBO_MAJOR_VERSION >= 8)
-  ignition::math::Vector3d now_lin_vel;
-#else
-  math::Vector3 now_lin_vel;
-#endif
 
 private:
   double rate = 1.0;
